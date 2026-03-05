@@ -8,6 +8,7 @@ export function useChecklist() {
   const [tradeNote, setTradeNote] = useState("");
   const [pair, setPair] = useState("");
   const [date, setDate] = useState(new Date().toISOString().split("T")[0]);
+  const [algoChecked, setAlgoChecked] = useState({});
 
   const toggle = (id) => {
     setChecked((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -15,6 +16,10 @@ export function useChecklist() {
 
   const setBias = (tf, val) => {
     setBiases((prev) => ({ ...prev, [tf]: val }));
+  };
+
+  const toggleAlgo = (id) => {
+    setAlgoChecked((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   const getProgress = (items) => {
@@ -29,12 +34,17 @@ export function useChecklist() {
     return { totalDone, totalItems, overallPct };
   };
 
+  const resetAlgoValidator = () => {
+    setAlgoChecked({});
+  };
+
   const handleReset = () => {
     setChecked({});
     setBiases({});
     setTradeNote("");
     setPair("");
     setDate(new Date().toISOString().split("T")[0]);
+    setAlgoChecked({});
   };
 
   return {
@@ -53,5 +63,8 @@ export function useChecklist() {
     getProgress,
     getTotalProgress,
     handleReset,
+    algoChecked,
+    toggleAlgo,
+    resetAlgoValidator,
   };
 }

@@ -4,6 +4,7 @@ import { useChecklist } from "./hooks/useChecklist";
 import { useTradeData } from "./hooks/useTradeData";
 import { Header } from "./components/Header";
 import { ChecklistSection } from "./components/ChecklistSection";
+import { AlgoValidator } from "./components/AlgoValidator";
 import { ConfluenceScore } from "./components/ConfluenceScore";
 import { TradeNotes } from "./components/TradeNotes";
 import { TradeHistory } from "./components/TradeHistory";
@@ -27,6 +28,9 @@ export default function TDAChecklist() {
     getProgress,
     getTotalProgress,
     handleReset,
+    algoChecked,
+    toggleAlgo,
+    resetAlgoValidator,
   } = useChecklist();
 
   const {
@@ -85,13 +89,35 @@ export default function TDAChecklist() {
 
       {/* Main Content */}
       <div style={{ maxWidth: 760, margin: "0 auto", padding: `${theme.spacing.xxl}px ${theme.spacing.md}px ${theme.spacing.xxxxl}px` }}>
-        {/* Checklist Sections */}
-        {checklistData.map((section, idx) => (
+        {/* Checklist Sections - First 5 (WEEKLY, DAILY, H4, H1, LTF) */}
+        {checklistData.slice(0, 5).map((section, idx) => (
           <ChecklistSection
             key={section.tf}
             section={section}
             isOpen={activeSection === idx}
             onToggle={() => setActiveSection(activeSection === idx ? null : idx)}
+            progress={getProgress(section.items)}
+            checked={checked}
+            onToggleItem={toggle}
+            biases={biases}
+            onSetBias={setBias}
+          />
+        ))}
+
+        {/* Algo Candle Validator */}
+        <AlgoValidator
+          algoChecked={algoChecked}
+          onToggleAlgo={toggleAlgo}
+          onResetAlgo={resetAlgoValidator}
+        />
+
+        {/* Remaining Checklist Sections - (RISK) */}
+        {checklistData.slice(5).map((section, idx) => (
+          <ChecklistSection
+            key={section.tf}
+            section={section}
+            isOpen={activeSection === idx + 5}
+            onToggle={() => setActiveSection(activeSection === idx + 5 ? null : idx + 5)}
             progress={getProgress(section.items)}
             checked={checked}
             onToggleItem={toggle}
